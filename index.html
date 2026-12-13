@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>들은 것 · 좋아요 71곡 레코드</title>
+<meta name="claude:search" content="좋아요를 누른 노래 71곡을 비정형 추상 그래픽으로 장르별로 나열한 인터랙티브 데이터 시각화 시제품. 형태(번지는 덩어리, 선 고리, 가시 털, 그물, 방울)는 장르, 색과 작은 조각은 노래 내용(겨울, 비, 밤, 꽃, 이별, 사랑, 기억 등)을 나타낸다. 맨 위 막대는 장르 비율. 곡을 검색하거나 레코드를 누르면 정보가 뜨고, 불러온 음원이 있으면 10초 재생된다. 마우스를 올리면 곡 설명 카드가 뜨고 음원이 재생된다. 음악 취향 시각화, 감정 구체 그리드. 흰 배경과 검정 배경을 바꿀 수 있다.">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#16151a;--mute:#86868e;--line:#e6e6ea;--hi:#1f3fd1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Pretendard","Apple SD Gothic Neo",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="pB"><stop offset="0" stop-color="#c8f03c"/><stop offset=".45" stop-color="#f39aa6"/><stop offset=".75" stop-color="#e0457b"/><stop offset="1" stop-color="#5bc8f0"/></radialGradient>
+<pattern id="pL" width="8" height="6" patternUnits="userSpaceOnUse"><rect width="8" height="6" fill="#5fb52e"/><path d="M0 5 L2 1 L4 5 L6 1 L8 5" fill="none" stroke="#f5e663" stroke-width="1.1"/></pattern>
+<pattern id="pP" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#9b7be0"/><circle cx="3" cy="3" r="1.3" fill="#ffd1ec"/></pattern>
+<filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.6"/></filter><filter id="soft2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter><filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" result="n"/><feColorMatrix in="n" type="saturate" values="0" result="g"/><feComposite in="g" in2="SourceAlpha" operator="in" result="m"/><feBlend in="SourceGraphic" in2="m" mode="multiply"/></filter>
+</defs></svg>
+<style>
+main{max-width:1440px;margin:0 auto;padding:22px 16px 40px}
+h1{font-size:clamp(26px,4vw,42px);line-height:1.05;margin:0 0 6px;font-weight:600}
+.sub{color:var(--mute);margin:0 0 14px}
+.mix{display:flex;height:30px;border-radius:6px;overflow:hidden;margin-bottom:6px}
+.mix div{display:flex;align-items:center;padding-left:8px;color:#fff;font-size:12px;white-space:nowrap;overflow:hidden}
+.mixlg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mute);margin-bottom:16px}
+.mixlg b{color:var(--ink);font-weight:500}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+#q{flex:1 1 220px;height:44px;padding:0 12px;border:1px solid #ccc;border-radius:8px;font-size:16px}
+.btn{height:44px;padding:0 14px;border:1px solid #ccc;border-radius:8px;background:#fff;cursor:pointer;display:inline-flex;align-items:center}
+.ic{width:44px;justify-content:center;padding:0}.btn:focus-visible,#q:focus-visible,.rec:focus:not(:focus-visible){outline:none}.rec:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+.info{min-height:28px;font-size:14px;color:var(--mute);margin-bottom:10px}.info b{color:var(--ink);font-weight:500}
+h2{font-size:18px;font-weight:600;margin:22px 0 8px;display:flex;align-items:center;gap:8px}h2 span{font-weight:400;color:var(--mute);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px 10px}
+.rec{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;background:none;border:0;padding:0;cursor:pointer;text-align:center;color:inherit;transition:opacity .25s,transform .25s;border-radius:8px}
+.rec svg{display:block;width:100%;aspect-ratio:1}
+.rec .t{font-size:12px;line-height:1.3;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rec .a{font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rec.dim{opacity:.12}.rec.on{transform:scale(1.08)}
+.rec svg{overflow:visible}.rec.on .fm{animation:spin 14s linear infinite}
+body.dk{--bg:#0b0b10;--ink:#f2f2f5;--mute:#9a9aa6}body.dk .btn,body.dk #q{background:#17171e;color:var(--ink);border-color:#333}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tip{position:fixed;z-index:9;pointer-events:none;width:250px;padding:12px 14px;border-radius:12px;background:#fff;color:#16151a;box-shadow:0 8px 28px rgba(0,0,0,.18);border:1px solid #eee;font-size:13px;line-height:1.45;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
+.tip.show{opacity:1;transform:none}.tip b{display:block;font-size:15px;font-weight:600;margin-bottom:1px}.tip .ar{color:#86868e;margin-bottom:8px}
+.tip .tags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}.tip .tags span{padding:2px 8px;border-radius:99px;background:#f2f2f5;font-size:12px}
+.tip .sw{display:flex;gap:3px;margin-bottom:8px}.tip .sw i{width:16px;height:16px;border-radius:50%}
+.tip .pl{margin-top:8px;font-size:12px;color:#1f3fd1}
+body.dk .tip{background:#1a1a22;color:#f2f2f5;border-color:#2c2c36}body.dk .tip .tags span{background:#2a2a34}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+</style>
+<main>
+<h1 id="head">좋아요 71곡</h1>
+<p class="sub">형태는 장르, 색과 작은 조각은 노래가 담은 장면이에요. 번지는 덩어리는 발라드, 겹친 선 고리는 R&amp;B, 가시 털은 힙합, 그물은 라틴, 방울은 팝.</p>
+<div class="mix" id="mix"></div><div class="mixlg" id="mixlg"></div>
+<div class="bar" style="justify-content:flex-end"><button class="btn ic" id="snd" type="button" aria-label="소리 끄기" aria-pressed="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9l5 6M22 9l-5 6" style="display:none"/></svg></button><button class="btn" id="bg" type="button">검정 배경</button></div><input id="q" hidden><datalist id="songs"></datalist><div id="info" hidden></div><button id="clr" hidden></button>
+<div id="wall"></div><div class="tip" id="tip" role="status"></div><div id="ytbox" style="position:fixed;right:16px;bottom:16px;width:200px;height:200px;border-radius:12px;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .2s;background:#000;z-index:8"><div id="ytp"></div></div>
+<p class="note">장르와 그림 주제는 임시 분류예요. 음원은 <label for="f" style="text-decoration:underline;cursor:pointer">음원 폴더 불러오기</label>로 넣거나 파일을 화면에 끌어다 놓으면 연결돼요(파일 이름 = 곡 제목). 음원은 이 브라우저 안에서만 재생되고 어디에도 올라가지 않아요. 전시를 시작할 때 소리 아이콘을 한 번 누르면 그다음부터 마우스만 올려도 소리가 나요.</p><input id="f" type="file" accept="audio/*" multiple webkitdirectory hidden><input id="f2" type="file" accept="audio/*" multiple hidden>
+</main>
+<script>
+{
+const G={'발라드':{c:'#f39aa6',f:'url(#pB)'},'R&B':{c:'#1f3fd1'},'힙합·트랩':{c:'#f08a3c'},'라틴':{c:'#5fb52e',f:'url(#pL)'},'팝':{c:'#9b7be0',f:'url(#pP)'}};
+const B='발라드',RB='R&B',HH='힙합·트랩',LA='라틴',PO='팝';
+const SONGS=[['하얀 겨울(2027)','아샤트리 및 여전히',B,'winter'],['피아노(2026)','#안녕',B,'memory'],['벌써 크리스마스','케이윌, 소유, 보이프렌드 및 몬스타엑스',B,'winter'],['한사람 (2024)','지환',B,'love'],['사계 (四季)','신용재 (2F)',B,'flower'],['헤어지지 말자 그럴걸','스윗소로우 및 PATEKO',RB,'breakup'],['Mafia Style v2 (LMB)','Luxury Mafia Beats',HH,'street'],['혼자, 이별','주대건',B,'breakup'],['Mántriko Flex','Latino Vibes',LA,'street'],["I'am A Boss (GH)",'Gangster House',HH,'street'],['Susurros Al Fuego','YUNG GHOST',LA,'fire'],['Bajo La Luz Del Garaje','YUNG GHOST',LA,'light'],['겨울잠','장덕철',B,'winter'],['우산을 들고서 (feat. 김이지)','시즈더데이',RB,'rain'],['그래 그래','김나영',B,'breakup'],['겨울 고백','성시경',B,'winter'],['고백','어반자카파',B,'love'],['코끝에 겨울','어반자카파',B,'winter'],['이제서야 헤어졌어','최충현',B,'breakup'],['Missing You (1999) 남자 COVER','UNOFFICIAL Y2K',RB,'memory'],['환상 (2000) 남자버전 COVER','UNOFFICIAL PLAY',RB,'memory'],['안갯길','박보검 및 진영',B,'night'],['사이 (feat. 미소년)','시즈더데이 및 Lilkey',RB,'love'],['겨울에만 피는 꽃','CHAD BURGER',B,'winter'],['마지막일 줄 알았더라면 (feat. 도넛맨)','시즈더데이',RB,'breakup'],['Still With You Dark R&B Remix','Pink Blood',RB,'night'],['시든 꽃에 물을 주듯 (R&B/Soul)','싸늘한태양 리믹스',RB,'flower'],['내 차례','박원',B,'love'],['그냥가요 (feat. Hwee In of Mamamoo)','황문섭',B,'breakup'],['옴 마니 반메 훔','FAMMAN',HH,'mandala'],['One Summer Night (Hip-Hop Ver.)','Chelsia Chan',HH,'night'],['친구에서 연인이 되기까지','걸프렌즈',RB,'love'],['축하해 (feat. 다이나믹 듀오, 박재범)','프라이머리',RB,'light'],['살아줘서 고마워','Dear1Soul',B,'flower'],['머리카락 길때쯤엔','혜령',B,'memory'],['The Best Hip Hop x RNB x Reggaeton Live mix','Yada',HH,'street'],['몸살','서지영',B,'fire'],['이 노랜 꽤 오래된 거야','솔라 및 케이시',B,'memory'],['Hot Pink','EXID',PO,'love'],['우리 여기까지만 하자 (with. 양정승)','마소윤',B,'breakup'],['밤새 니가 내려','케이시',B,'rain'],['Tokyo','메르헨',RB,'night'],['Hands On The Wheel','ONI MODE TRAP',HH,'street'],['Promise U','솔라 및 문별',RB,'love'],['시간이 흐른 뒤 (AI Edit)','BNR 가상Ent.',RB,'memory'],['Like a Heroin, Nicotine','Flavor Music',HH,'fire'],['겁이나서','나윤권 및 백지영',B,'love'],['울어서 미안','ROCOBERRY',B,'rain'],['잘 있니','수안',B,'breakup'],['나의 하루처럼','성시경',B,'light'],['XX','볼빨간사춘기',PO,'love'],['너는 내 세상이었어','볼빨간사춘기',PO,'memory'],['나만, 봄','볼빨간사춘기',PO,'flower'],['나에게로의 초대(2026)','아샤트리 및 이예은',B,'light'],['헤어지기 싫어','신예영',B,'breakup'],['밤, 바다','최유리',B,'night'],['지나가요 (Duet 최유리)','스무살',B,'breakup'],['12월 32일','신예영',B,'winter'],['내 곁에','태연',B,'love'],['놓지 않을게','마마무',B,'love'],['하늘을 걸어서 (알앤비 발라드 커버)','ERRDAY WAVE',RB,'light'],['너만은 모르길 (1999) R&B COVER','UNOFFICIAL PLAY',RB,'memory'],['사랑을 못해 이별을 못해','다비치',B,'breakup'],['소주한잔 (AI Edit)','BNR 가상Ent.',RB,'night'],['My Way','Cassette',HH,'street'],['일 년째','지아',B,'memory'],['질투나 Jealous','거미 및 에일리',B,'fire'],['낯선 날 (feat. 펀치)','문별',RB,'night'],['기억속의 먼 그대에게','신예영',B,'memory'],['새벽 비,','artist BM',B,'rain'],['요즘 내 모습','윤도현 및 타블로',HH,'street']].map(([t,a,g,m],i)=>({t,a,g,m,i}));
+const TH={winter:'겨울·크리스마스',rain:'비',night:'밤·바다',flower:'꽃·계절',breakup:'이별',love:'사랑',memory:'시간·기억',street:'거리·플렉스',fire:'불·열',light:'빛',mandala:'만다라'};
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hash=s=>{let h=2166136261;for(const ch of s){h^=ch.codePointAt(0);h=Math.imul(h,16777619)}return (h>>>0)%2147483646+1};
+const P=(x,y)=>`${x.toFixed(1)} ${y.toFixed(1)}`;
+const PAL={winter:['#d8263b','#1f6fd1','#0f8a6a','#9fd0ff'],rain:['#2a6fe0','#7fc8ff','#3b4a9a','#c9e6ff'],night:['#1b1d3a','#3d4fb5','#f2d66b','#8fa0ff'],flower:['#ff5fa2','#ffd23f','#ff9fd0','#7ccf5a'],breakup:['#8a93a8','#c9ced9','#4a4f64','#e8a0b0'],love:['#e8263b','#ff8fb8','#ff4f8b','#ffc2d6'],memory:['#a48cff','#f0c9a0','#6a5bd6','#d8cfff'],street:['#ffd400','#222','#f08a3c','#e05ad6'],fire:['#ffcf2e','#ff7a1a','#e8263b','#ffe9a0'],light:['#ffd23f','#ffef9a','#ff9f43','#9fe0ff'],mandala:['#ffd400','#e05ad6','#f08a3c','#7c5cff']};
+const F=n=>n.toFixed(1);
+function blob(cx,cy,r,rnd,n=9,j=.32){const p=[];for(let k=0;k<n;k++){const a=k/n*6.2832+rnd()*.3,rr=r*(1-j+rnd()*j*2);p.push([cx+rr*Math.cos(a),cy+rr*Math.sin(a)])}
+let d='';for(let k=0;k<n;k++){const a=p[k],b=p[(k+1)%n],m=[(a[0]+b[0])/2,(a[1]+b[1])/2];d+=(k?' Q':'M'+F((p[n-1][0]+a[0])/2)+' '+F((p[n-1][1]+a[1])/2)+' Q')+F(a[0])+' '+F(a[1])+' '+F(m[0])+' '+F(m[1])}return d+'Z'}
+function form(s){let v=hash(s.t);const r=()=>(v=(v*16807)%2147483647)/2147483647,R=(a,b)=>a+r()*(b-a);
+const c=PAL[s.m]||PAL.memory,id='g'+s.i,S=R(.72,1.05),cx=50+R(-5,5),cy=50+R(-5,5),rad=35*S;
+let defs=`<radialGradient id="${id}" cx="${F(R(.35,.65))}" cy="${F(R(.35,.65))}" r=".6"><stop offset="0" stop-color="${c[2]}"/><stop offset=".45" stop-color="${c[0]}"/><stop offset=".8" stop-color="${c[1]}" stop-opacity=".85"/><stop offset="1" stop-color="${c[1]}" stop-opacity="0"/></radialGradient>`;
+let o='';const core=(k=1)=>`<path d="${blob(cx+R(-6,6),cy+R(-6,6),rad*R(.45,.7)*k,r,8,.25)}" fill="url(#${id})" filter="url(#soft)"/>`;
+if(s.g==='발라드'){o+=`<path d="${blob(cx,cy,rad,r,10,.35)}" fill="url(#${id})" filter="url(#soft)"/><path d="${blob(cx+R(-10,10),cy+R(-10,10),rad*R(.4,.65),r,8,.3)}" fill="${c[3]}" fill-opacity=".75" filter="url(#soft2)"/><path d="${blob(cx+R(-8,8),cy+R(-8,8),rad*R(.15,.3),r,7,.3)}" fill="${c[2]}" fill-opacity=".9"/>`}
+else if(s.g==='R&B'){o+=core(1.2);const n=Math.round(R(14,24)),rot=R(0,180),sk=R(.25,.9);for(let k=0;k<n;k++)o+=`<path d="${blob(cx,cy,rad*R(.85,1.1),r,7,.12)}" fill="none" stroke="${k%5?c[0]:c[2]}" stroke-opacity=".55" stroke-width=".35" transform="rotate(${F(rot+k*R(4,12))} ${F(cx)} ${F(cy)}) translate(${F(cx)} ${F(cy)}) scale(1 ${F(sk+k*.02)}) translate(${F(-cx)} ${F(-cy)})"/>`}
+else if(s.g==='힙합·트랩'){o+=core(1.1);const n=Math.round(R(110,170)),bias=R(0,6.28),bw=R(.8,2.2);for(let k=0;k<n;k++){const a=R(0,6.2832),L=rad*R(.35,1.15)*(1+.35*Math.cos(a-bias)*bw/2),x0=cx+Math.cos(a)*rad*.2,y0=cy+Math.sin(a)*rad*.2;o+=`<line x1="${F(x0)}" y1="${F(y0)}" x2="${F(cx+Math.cos(a+R(-.15,.15))*L)}" y2="${F(cy+Math.sin(a+R(-.15,.15))*L)}" stroke="${c[k%4]}" stroke-opacity=".55" stroke-width=".35"/>`}}
+else if(s.g==='라틴'){o+=core(1);const pts=[];for(let k=0;k<26;k++){const a=R(0,6.28),d=rad*Math.sqrt(R(.15,1));pts.push([cx+Math.cos(a)*d*R(.8,1.2),cy+Math.sin(a)*d])}pts.forEach((p,k)=>pts.forEach((q,m)=>{if(m>k&&Math.hypot(p[0]-q[0],p[1]-q[1])<rad*.55)o+=`<line x1="${F(p[0])}" y1="${F(p[1])}" x2="${F(q[0])}" y2="${F(q[1])}" stroke="${c[0]}" stroke-opacity=".5" stroke-width=".4"/>`}));pts.forEach(p=>o+=`<circle cx="${F(p[0])}" cy="${F(p[1])}" r="${F(R(.8,1.8))}" fill="${c[2]}"/>`)}
+else{o+=core(.9);const n=Math.round(R(9,16));for(let k=0;k<n;k++){const a=R(0,6.28),d=rad*R(.1,.85),rr=rad*R(.08,.3);o+=`<circle cx="${F(cx+Math.cos(a)*d)}" cy="${F(cy+Math.sin(a)*d)}" r="${F(rr)}" fill="${c[k%4]}" fill-opacity=".7" stroke="${c[2]}" stroke-width=".4" stroke-dasharray="1 1.2"/>`}}
+if(s.m==='winter'){for(let k=0;k<3;k++){const x=cx+R(-rad,rad)*.8,y=cy+R(-rad,rad)*.8,w=R(3,6);o+=`<path d="M${F(x)} ${F(y-w*1.6)}L${F(x-w)} ${F(y)}L${F(x+w)} ${F(y)}Z" fill="${c[k%3]}" fill-opacity=".85"/>`}for(let k=0;k<18;k++)o+=`<circle cx="${F(cx+R(-1.2,1.2)*rad)}" cy="${F(cy+R(-1.2,1.2)*rad)}" r="${F(R(.4,1.2))}" fill="${c[3]}"/>`}
+if(s.m==='rain')for(let k=0;k<12;k++){const x=cx+R(-1.1,1.1)*rad,y=cy+R(-1.1,1.1)*rad;o+=`<line x1="${F(x)}" y1="${F(y)}" x2="${F(x-2)}" y2="${F(y+6)}" stroke="${c[0]}" stroke-width=".7" stroke-linecap="round"/>`}
+if(s.m==='night'||s.m==='light')for(let k=0;k<10;k++)o+=`<circle cx="${F(cx+R(-1.2,1.2)*rad)}" cy="${F(cy+R(-1.2,1.2)*rad)}" r="${F(R(.3,.9))}" fill="${c[2]}"/>`;
+if(s.m==='breakup'){const a=R(0,6.28);o+=`<line x1="${F(cx+Math.cos(a)*rad*1.1)}" y1="${F(cy+Math.sin(a)*rad*1.1)}" x2="${F(cx-Math.cos(a)*rad*1.1)}" y2="${F(cy-Math.sin(a)*rad*1.1)}" stroke="${c[2]}" stroke-width=".6" stroke-dasharray="3 2"/>`}
+return `<svg viewBox="0 0 100 100" aria-hidden="true" overflow="visible"><defs>${defs}</defs><g class="fm" style="transform-origin:${F(cx)}px ${F(cy)}px">${o}</g></svg>`}
+const rec=form;
+const order=Object.keys(G).sort((a,b)=>SONGS.filter(s=>s.g===b).length-SONGS.filter(s=>s.g===a).length);
+const cnt=g=>SONGS.filter(s=>s.g===g).length,N=SONGS.length,top=order[0];
+document.getElementById('head').textContent=`좋아요 ${N}곡 중 ${cnt(top)}곡이 ${top}`;
+document.getElementById('mix').innerHTML=order.map(g=>`<div style="width:${cnt(g)/N*100}%;background:${G[g].c}">${cnt(g)/N>.08?esc(g):''}</div>`).join('');
+document.getElementById('mixlg').innerHTML=order.map(g=>`<span><b>${esc(g)}</b> ${cnt(g)}곡 · ${Math.round(cnt(g)/N*100)}%</span>`).join('');
+document.getElementById('wall').innerHTML=order.map(g=>`<h2>${esc(g)} <span>${cnt(g)}곡</span></h2><div class="grid">`+SONGS.filter(s=>s.g===g).map(s=>`<button class="rec" type="button" data-i="${s.i}" aria-label="${esc(s.t)}, ${esc(s.a)}">${rec(s)}<div class="t">${esc(s.t)}</div><div class="a">${esc(s.a)}</div></button>`).join('')+'</div>').join('');
+document.getElementById('songs').innerHTML=SONGS.map(s=>`<option value="${esc(s.t)}">`).join('');
+const info=document.getElementById('info'),q=document.getElementById('q'),recs=[...document.querySelectorAll('.rec')];
+const audio=new Audio();let files={},timer=null,sound=true;
+const YT_IDS={'옴 마니 반메 훔':'B_d1QOgpiBw','One Summer Night (Hip-Hop Ver.)':'s5WGkedzHNM','축하해 (feat. 다이나믹 듀오, 박재범)':'9x_vOaqt52g'};
+let ytp=null,ytOn=false;
+window.onYouTubeIframeAPIReady=()=>{ytp=new YT.Player('ytp',{host:'https://www.youtube.com',width:200,height:200,playerVars:Object.assign({controls:0,playsinline:1,rel:0},/^https?:/.test(location.protocol)?{origin:location.origin}:{})})};
+{const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc)}
+const ytbox=document.getElementById('ytbox');
+function ytStop(){if(ytp&&ytOn){try{ytp.pauseVideo()}catch(_){}}ytOn=false;ytbox.style.opacity=0}
+
+function show(list,pick){recs.forEach(b=>{const m=list.includes(+b.dataset.i);b.classList.toggle('dim',!m);b.classList.toggle('on',pick!=null&&+b.dataset.i===pick)})}
+function select(i,playIt){const s=SONGS[i];show([i],i);info.innerHTML=`<b>${esc(s.t)}</b> · ${esc(s.a)} · ${esc(s.g)} · ${esc(TH[s.m]||'')}`+(files[s.t]?' · ▶ 10초 재생':'');
+document.querySelector(`.rec[data-i="${i}"]`).scrollIntoView({block:'nearest',behavior:'smooth'});if(playIt)play(s.t)}
+function play(t){clearTimeout(timer);audio.pause();ytStop();if(!sound)return;const u=files[t];if(!u){const id=YT_IDS[t];if(id&&ytp&&ytp.loadVideoById){ytp.setVolume(100);ytp.loadVideoById({videoId:id,startSeconds:0});ytOn=true;ytbox.style.opacity=1;timer=setTimeout(()=>{let v=100;const f=setInterval(()=>{v-=15;if(v<=0){clearInterval(f);ytStop()}else ytp.setVolume(v)},40)},9500)}return}audio.src=u;audio.currentTime=0;audio.volume=1;audio.play().catch(()=>{});
+timer=setTimeout(()=>{let v=1;const f=setInterval(()=>{v-=.1;if(v<=0){clearInterval(f);audio.pause()}else audio.volume=v},50)},9500)}
+function reset(){recs.forEach(b=>b.classList.remove('dim','on'));info.textContent='그림을 누르면 곡 정보가 떠요.';clearTimeout(timer);audio.pause()}
+
+const FORMW={'발라드':'번지는 색 덩어리','R&B':'여러 겹 겹친 선 고리','힙합·트랩':'사방으로 뻗는 가시 털','라틴':'점을 이은 그물','팝':'흩어진 방울 무리'};
+const SCENE={winter:'빨강·파랑·초록이 섞이고 작은 트리 조각과 눈송이가 흩어져요',rain:'파란 빗줄기가 비스듬히 떨어져요',night:'짙은 남색 위로 작은 별빛이 떠요',flower:'분홍과 노랑이 꽃잎처럼 번져요',breakup:'회색 덩어리를 점선이 가로질러 둘로 나눠요',love:'빨강과 분홍이 겹쳐 따뜻하게 번져요',memory:'보라와 살구색이 흐릿하게 남아요',street:'노랑과 검정이 강하게 부딪혀요',fire:'노랑에서 빨강으로 타오르듯 번져요',light:'밝은 노랑이 빛처럼 퍼져요',mandala:'노랑과 자홍이 둥글게 퍼져요'};
+const tip=document.getElementById('tip');let hov=null,ht=null;
+function tipHTML(s){return `<b>${esc(s.t)}</b><div class="ar">${esc(s.a)}</div><div class="tags"><span>${esc(s.g)}</span><span>${esc(TH[s.m]||'')}</span></div>${esc(s.n||`${TH[s.m]||''} 장면의 ${s.g} 곡이에요. ${FORMW[s.g]||''} 형태에 ${SCENE[s.m]||''}.`)}`+(!sound?'<div class="pl" style="color:#86868e">소리 꺼짐</div>':(files[s.t]||(YT_IDS[s.t]&&ytp))?'<div class="pl">♪ 10초 듣는 중</div>':'<div class="pl" style="color:#86868e">이 곡은 아직 음원이 없어요</div>')}
+function place(e){const w=250,h=tip.offsetHeight||180;let x=e.clientX+18,y=e.clientY+18;if(x+w>innerWidth-8)x=e.clientX-w-18;if(y+h>innerHeight-8)y=e.clientY-h-18;tip.style.left=Math.max(8,x)+'px';tip.style.top=Math.max(8,y)+'px'}
+const wall=document.getElementById('wall');
+wall.addEventListener('pointerover',e=>{const b=e.target.closest('.rec');if(!b||e.pointerType==='touch')return;const i=+b.dataset.i;if(hov===i)return;hov=i;const s=SONGS[i];tip.innerHTML=tipHTML(s);tip.classList.add('show');place(e);b.classList.add('on');clearTimeout(ht);ht=setTimeout(()=>play(s.t),250)});
+wall.addEventListener('pointermove',e=>{if(hov!=null)place(e)});
+wall.addEventListener('pointerout',e=>{const b=e.target.closest('.rec');if(!b||b.contains(e.relatedTarget))return;hov=null;tip.classList.remove('show');clearTimeout(ht);if(!b.classList.contains('sel'))b.classList.remove('on');fade()});
+function fade(){ytStop();clearTimeout(timer);let v=audio.volume;const f=setInterval(()=>{v-=.15;if(v<=0){clearInterval(f);audio.pause();audio.volume=1}else audio.volume=v},40)}
+document.getElementById('wall').addEventListener('click',e=>{const b=e.target.closest('.rec');if(!b||e.pointerType==='mouse')return;const s=SONGS[+b.dataset.i];const r=b.getBoundingClientRect();tip.innerHTML=tipHTML(s);tip.classList.add('show');place({clientX:r.left+r.width/2,clientY:r.bottom-10});play(s.t);clearTimeout(window._tt);window._tt=setTimeout(()=>tip.classList.remove('show'),3500)});
+wall.addEventListener('focusin',e=>{const b=e.target.closest('.rec');if(!b||!b.matches(':focus-visible'))return;const r=b.getBoundingClientRect();tip.innerHTML=tipHTML(SONGS[+b.dataset.i]);tip.classList.add('show');place({clientX:r.right,clientY:r.top})});
+wall.addEventListener('focusout',()=>tip.classList.remove('show'));
+q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();if(!v)return reset();const hit=SONGS.filter(s=>s.t.toLowerCase().includes(v)||s.a.toLowerCase().includes(v)||s.g.toLowerCase()===v);
+if(!hit.length){show([]);info.innerHTML=`<b>${esc(q.value.trim())}</b> · 좋아요 목록에 없는 노래예요`;return}
+if(hit.length===1)return select(hit[0].i,false);show(hit.map(s=>s.i));info.innerHTML=`<b>${hit.length}곡</b> 찾았어요`});
+q.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const v=q.value.trim().toLowerCase();const s=SONGS.find(s=>s.t.toLowerCase().includes(v));if(s)select(s.i,true)});
+document.getElementById('bg').addEventListener('click',e=>{const d=document.body.classList.toggle('dk');e.target.textContent=d?'흰 배경':'검정 배경'});
+document.getElementById('clr').addEventListener('click',()=>{q.value='';reset()});
+function addFiles(list){let n=0;for(const fl of list){if(!/^audio\//.test(fl.type)&&!/\.(mp3|wav|m4a|ogg|aac|flac)$/i.test(fl.name))continue;const name=fl.name.replace(/\.[^.]+$/,'').trim().toLowerCase();const s=SONGS.find(x=>x.t.toLowerCase()===name);if(s){files[s.t]=URL.createObjectURL(fl);n++}}info.textContent=`음원 ${n}곡 연결됨`}
+document.getElementById('f').addEventListener('change',e=>addFiles(e.target.files));document.getElementById('f2').addEventListener('change',e=>addFiles(e.target.files));
+addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();addFiles(e.dataTransfer.files)});
+document.getElementById('snd').addEventListener('click',e=>{sound=!sound;const b=e.currentTarget;b.setAttribute('aria-pressed',sound);b.setAttribute('aria-label',sound?'소리 끄기':'소리 켜기');b.querySelector('.w').style.display=sound?'':'none';b.querySelector('.x').style.display=sound?'none':'';if(!sound){audio.pause();ytStop()}else{audio.muted=true;audio.play().catch(()=>{});audio.pause();audio.muted=false}});
+}
+</script>
+</body></html>
